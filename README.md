@@ -13,14 +13,20 @@ Target Completion: January 5, 2027
 
 ## 1. Define
 ### Tasks
-- [x] Select business question
-- [ ] Identify dataset
-- [ ] Select procedures
-- [ ] Finalize metrics
+- [x] Select the case study topic
+- [ ] Identify the business problem
+- [ ] Define the primary research question
+- [ ] Identify stakeholders and audience
+- [ ] Identify and evaluate public datasets
+- [ ] Establish analytic metrics
+- [ ] Select tools and technologies
+- [ ] Complete the case study definition table
 
 ### Notes
 ### Decisions
 ### Deliverables
+- Case study definition
+
 
 ## 2. Prepare
 ### Tasks
