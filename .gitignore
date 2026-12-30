@@ -6,3 +6,7 @@ data/raw/*.csv
 
 # Exclude generated datasets
 data/processed/*.csv
+
+# Exclude python project files
+python/.idea/*
+python/.venv/*
