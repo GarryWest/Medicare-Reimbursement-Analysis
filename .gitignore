@@ -10,3 +10,6 @@ data/processed/*.csv
 # Exclude python project files
 python/.idea/*
 python/.venv/*
+
+# Exclude python cache files
+.mypy_cache/*
