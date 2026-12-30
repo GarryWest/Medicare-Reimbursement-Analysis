@@ -6,7 +6,7 @@ from tabulate import tabulate
 # Case Study 1 - Medicare Reimbursements in Midwest
 # ===============================================================================
 # Import file into a data frame
-# Explore the data
+# Explore the data  
 # ===============================================================================
 
 # Path to your CSV file
