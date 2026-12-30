@@ -29,15 +29,16 @@ Target Completion: January 5, 2027
 
 ## 2. Prepare
 ### Tasks
-- Case study definition
+#### Repository and Raw Data
 - [x] Create repository project
 - [x] Establish folder structure
-- [ ] Download and inspect dataset
-- [ ] Document data source and limitations
+- [x] Download and inspect dataset
+- [x] Document data source and limitations
+#### Data Quality Assessment
 - [ ] Profile dataset
 - [ ] Identify missing values and consistencies
 - [ ] Determine necessary transformations
-
+#### Data Processing
 - [ ] Clean and transform data
 - [ ] Validate results
 - [ ] Save tranformation scripts
@@ -46,12 +47,12 @@ Target Completion: January 5, 2027
 ### Notes
 ### Decisions
 ### Deliverables
-Raw Data in /data
-Data Source Document in /docs
-Data Quality Assessment in /docs
-Analysis-ready Data in /data
-Transformation Scripts in /scripts
-Data Preparation Document in /docs
+[Raw Data](/data/raw/medicare_provider_service_2024.csv)
+[Data Source Document](docs/data_source.md)
+[Data Quality Assessment](docs/data_quality_assessment.md)
+[Analysis-ready Data]() in /data
+[Transformation Scripts]() in /scripts
+[Data Preparation Document](docs/data_preparation.md)
 
 ## 3. Analyze
 ### Tasks
