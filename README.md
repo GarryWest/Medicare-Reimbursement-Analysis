@@ -73,6 +73,24 @@ Target Completion: January 5, 2027
 
 ### 3.1 Tasks
 
+#### Analysis Scripts
+
+- [x] Import prepared data into the analysis environment
+- [] Develop SQL queries or Python analysis
+- [] Calculate primary metrics
+
+#### Analytical Results
+
+- [] Investigate patterns and relationships
+- [] Compare results across selected categories
+- [] Identify significant findings
+
+#### Analysis Summary
+
+- [] Validate calculations
+- [] Answer research questions
+- [] Document findings and limitations
+
 ### 3.2 Notes
 
 ### 3.3 Decisions
