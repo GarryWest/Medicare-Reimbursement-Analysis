@@ -51,10 +51,10 @@ Target Completion: January 5, 2027
 
 #### Data Processing
 
-- [ ] Clean and transform data
-- [ ] Validate results
-- [ ] Save tranformation scripts
-- [ ] Document preparation process
+- [x] Clean and transform data
+- [x] Validate results
+- [x] Save tranformation scripts
+- [x] Document preparation process
 
 ### 2.2 Notes
 
@@ -63,11 +63,11 @@ Target Completion: January 5, 2027
 ### 2.4 Deliverables
 
 [Raw Data](/data/raw/medicare_provider_service_2024.csv)
-[Data Source Document](docs/data_source.md)
-[Data Quality Assessment](docs/data_quality_assessment.md)
-[Analysis-ready Data]() in /data
-[Transformation Scripts]() in /scripts
-[Data Preparation Document](docs/data_preparation.md)
+[Data Source Document](/docs/data_source.md)
+[Data Quality Assessment](/docs/data_quality_assessment.md)
+[Analysis-ready Data](/data/processed/medicare_analysis_ready_2024.csv) in /data
+[Transformation Scripts](/python/transform_medicare.py) in /scripts
+[Data Preparation Document](/docs/data_preparation.md)
 
 ## 3. Analyze
 

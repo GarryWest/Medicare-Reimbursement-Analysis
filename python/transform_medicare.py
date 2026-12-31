@@ -53,3 +53,44 @@ print("Original records:", len(df))
 print("Processed records:", len(df_clean))
 print("Processed columns:", len(df_clean.columns))
 print("Output:", output_file)
+
+
+
+# Data validation of exported file
+
+print("\nDATA VALIDATION")
+
+# Load processed data
+df = pd.read_csv(
+    output_file,
+    low_memory=False
+)
+
+
+# 1. Verify record count
+assert len(df_clean) == len(df), "Record count mismatch"
+
+# 2. Verify column count
+assert len(df_clean.columns) == 9, "Unexpected column count"
+
+# 3. Verify identifiers
+assert pd.api.types.is_string_dtype(df_clean["Rndrng_NPI"])
+assert pd.api.types.is_string_dtype(df_clean["HCPCS_Cd"])
+
+# 4. Verify geographic coverage
+expected_states = {"IL", "IN", "MI", "OH", "WI"}
+
+assert set(df_clean["Rndrng_Prvdr_State_Abrvtn"]) == expected_states
+
+# 5. Verify payment values
+assert df_clean["Avg_Mdcr_Pymt_Amt"].equals(
+    df["Avg_Mdcr_Pymt_Amt"]
+)
+
+# 6. Verify zero-payment records
+zero_payments = (df_clean["Avg_Mdcr_Pymt_Amt"] == 0).sum()
+
+assert zero_payments == 17, "Zero-payment count mismatch"
+
+print("All validation checks passed!")
+
