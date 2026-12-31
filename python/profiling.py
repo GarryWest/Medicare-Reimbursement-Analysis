@@ -3,6 +3,7 @@ import pandas as pd
 
 # ===============================================================================
 # Case Study 1 - Medicare Reimbursements in Midwest
+# Profiling
 # ===============================================================================
 
 file_path = (
@@ -29,7 +30,9 @@ print("\nNUMERIC STATISTICS")
 print(df.describe())
 
 print("\nCATEGORICAL STATISTICS")
-print(df.describe(include=["object"]))
+# print(df.describe(include=["object", "str"]))
+# include all columns
+print(df.describe(include=["object", "str"]).to_string())
 
 # Examine geographic distribution
 print("\nRECORDS BY STATE")
@@ -49,3 +52,5 @@ columns = [
 ]
 
 print(df[columns].describe())
+
+
