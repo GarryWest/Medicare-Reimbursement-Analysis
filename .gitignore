@@ -2,14 +2,15 @@
 *.zip
 
 # Exclude raw datasets
-data/raw/*.csv
+/data/raw/*.csv
 
 # Exclude generated datasets
-data/processed/*.csv
+/data/processed/*.csv
+/data/processed/*.csv
 
 # Exclude python project files
-python/.idea/*
-python/.venv/*
+/python/.idea/*
+/python/.venv/*
 
 # Exclude python cache files
-.mypy_cache/*
+/.mypy_cache/*
