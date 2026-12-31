@@ -42,6 +42,27 @@ duplicates = df.duplicated().sum()
 
 print("Exact duplicate rows:", duplicates)
 
+print("\nPOTENTIAL DUPLICATE PROVIDER-SERVICE RECORDS")
+
+group_columns = [
+    "Rndrng_NPI",
+    "Rndrng_Prvdr_Last_Org_Name",
+    "Rndrng_Prvdr_First_Name",
+    "HCPCS_Cd",
+    "Place_Of_Srvc",
+]
+
+duplicates = (
+    df.groupby(group_columns, dropna=False)
+    .size()
+    .reset_index(name="Record_Count")
+    .query("Record_Count > 1")
+    .sort_values("Record_Count", ascending=False)
+)
+
+print(duplicates.to_string(index=False))
+print("\nNumber of duplicate groups:", len(duplicates))
+
 # 3. Geographic consistency:	Verify the five selected states
 print("\nGEOGRAPHIC CONSISTENCY")
 
@@ -98,6 +119,8 @@ for col in categorical_columns:
 
     print("Most common values:")
     print(df[col].value_counts(dropna=False).head(10))
+    print("Least common values:")
+    print(df[col].value_counts(dropna=False, ascending=True).head(10))
 
 # 6. Data type consistency: 	Verify that values have appropriate types
 print("\nDATA TYPE CONSISTENCY")

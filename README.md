@@ -1,18 +1,20 @@
-# 🏥 Healthcare ETL + Dashboard
-
 # Medicare Reimbursement Analysis
 
 ## Project Overview
+
 Business Question:
 How do Medicare reimbursement amounts for selected
 outpatient procedures vary across Midwestern states?
 
 ## Project Status
+
 Current Phase: Prepare
 Target Completion: January 5, 2027
 
 ## 1. Define
-### Tasks
+
+### 1.1 Tasks
+
 - [x] Select the case study topic
 - [x] Identify the business problem
 - [x] Define the primary research question
@@ -22,31 +24,44 @@ Target Completion: January 5, 2027
 - [x] Select tools and technologies
 - [x] Complete the case study definition table
 
-### Notes
-### Decisions
-### Deliverables
+### 1.2 Notes
+
+### 1.3 Decisions
+
+### 1.4 Deliverables
+
 [Case Study Definition](docs/Case%20Study%20Definition.docx)
 
 ## 2. Prepare
-### Tasks
+
+### 2.1 Tasks
+
 #### Repository and Raw Data
+
 - [x] Create repository project
 - [x] Establish folder structure
 - [x] Download and inspect dataset
 - [x] Document data source and limitations
+
 #### Data Quality Assessment
-- [ ] Profile dataset
-- [ ] Identify missing values and consistencies
-- [ ] Determine necessary transformations
+
+- [x] Profile dataset
+- [x] Identify missing values and consistencies
+- [x] Determine necessary transformations
+
 #### Data Processing
+
 - [ ] Clean and transform data
 - [ ] Validate results
 - [ ] Save tranformation scripts
 - [ ] Document preparation process
 
-### Notes
-### Decisions
-### Deliverables
+### 2.2 Notes
+
+### 2.3 Decisions
+
+### 2.4 Deliverables
+
 [Raw Data](/data/raw/medicare_provider_service_2024.csv)
 [Data Source Document](docs/data_source.md)
 [Data Quality Assessment](docs/data_quality_assessment.md)
@@ -55,28 +70,43 @@ Target Completion: January 5, 2027
 [Data Preparation Document](docs/data_preparation.md)
 
 ## 3. Analyze
-### Tasks
-### Notes
-### Decisions
-### Deliverables
+
+### 3.1 Tasks
+
+### 3.2 Notes
+
+### 3.3 Decisions
+
+### 3.4 Deliverables
 
 ## 4. Present
-### Tasks
-### Notes
-### Decisions
-### Deliverables
+
+### 4.1 Tasks
+
+### 4.2 Notes
+
+### 4.3 Decisions
+
+### 4.4 Deliverables
 
 ## 5. Publish
-### Tasks
-### Notes
-### Decisions
-### Deliverables
+
+### 5.1 Tasks
+
+### 5.2 Notes
+
+### 5.3 Decisions
+
+### 5.4 Deliverables
 
 ## Key Findings
+
 To be completed.
 
 ## Recommendations
+
 To be completed.
 
 ## References
+
 To be completed.
