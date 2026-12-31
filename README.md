@@ -76,7 +76,7 @@ Target Completion: January 5, 2027
 #### Analysis Scripts
 
 - [x] Import prepared data into the analysis environment
-- [] Develop SQL queries or Python analysis
+- [] Develop Python analysis
 - [] Calculate primary metrics
 
 #### Analytical Results
