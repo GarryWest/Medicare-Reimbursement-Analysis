@@ -168,6 +168,124 @@ hcpcs_comparison = hcpcs_comparison[
 
 print(hcpcs_comparison.round(2).to_string())
 
+# Validate state-level service totals
+validation_totals = (
+    df.groupby("Rndrng_Prvdr_State_Abrvtn")["Tot_Srvcs"]
+    .sum()
+    .sort_index()
+)
+
+reported_totals = (
+    state_metrics.set_index("Rndrng_Prvdr_State_Abrvtn")["Total_Services"]
+    .sort_index()
+)
+
+import numpy as np
+
+assert np.allclose(
+    validation_totals,
+    reported_totals,
+    rtol=1e-10,
+    atol=1e-6
+), "State service totals do not match!"
+
+print("PASS: State-level service totals validated.")
+
+# Independently calculate weighted averages by state
+validation = df.groupby("Rndrng_Prvdr_State_Abrvtn").apply(
+    lambda g: pd.Series({
+        "Payment": (
+            (g["Avg_Mdcr_Pymt_Amt"] * g["Tot_Srvcs"]).sum()
+            / g["Tot_Srvcs"].sum()
+        ),
+        "Charge": (
+            (g["Avg_Sbmtd_Chrg"] * g["Tot_Srvcs"]).sum()
+            / g["Tot_Srvcs"].sum()
+        )
+    }),
+    include_groups=False
+)
+
+# Align original results by state
+original = state_metrics.set_index(
+    "Rndrng_Prvdr_State_Abrvtn"
+)
+
+# Validate payment averages
+assert np.allclose(
+    validation["Payment"],
+    original["Avg_Medicare_Payment"],
+    rtol=1e-10
+), "Payment averages do not match!"
+
+# Validate charge averages
+assert np.allclose(
+    validation["Charge"],
+    original["Avg_Submitted_Charge"],
+    rtol=1e-10
+), "Charge averages do not match!"
+
+print("PASS: Weighted payment averages validated.")
+print("PASS: Weighted charge averages validated.")
+
+# Independently validate payment-to-charge ratios
+validation_ratios = (
+    validation["Payment"] / validation["Charge"]
+)
+
+original_ratios = original["Payment_Charge_Ratio"]
+
+assert np.allclose(
+    validation_ratios,
+    original_ratios,
+    rtol=1e-10
+), "Payment-to-charge ratios do not match!"
+
+print("PASS: Payment-to-charge ratios validated.")
+
+# Independently validate HCPCS 99214 calculations
+hcpcs_validation = (
+    hcpcs_99214.groupby(
+        ["Rndrng_Prvdr_State_Abrvtn", "Place_Of_Srvc"]
+    )
+    .apply(
+        lambda g: pd.Series({
+            "Total_Services": g["Tot_Srvcs"].sum(),
+            "Avg_Medicare_Payment": (
+                (g["Avg_Mdcr_Pymt_Amt"] * g["Tot_Srvcs"]).sum()
+                / g["Tot_Srvcs"].sum()
+            ),
+            "Avg_Submitted_Charge": (
+                (g["Avg_Sbmtd_Chrg"] * g["Tot_Srvcs"]).sum()
+                / g["Tot_Srvcs"].sum()
+            )
+        }),
+        include_groups=False
+    )
+    .sort_index()
+)
+
+# Align original HCPCS results
+hcpcs_original = (
+    hcpcs_comparison.set_index(
+        ["Rndrng_Prvdr_State_Abrvtn", "Place_Of_Srvc"]
+    )
+    .sort_index()
+)
+
+# Validate all three metrics
+for column in [
+    "Total_Services",
+    "Avg_Medicare_Payment",
+    "Avg_Submitted_Charge"
+]:
+    assert np.allclose(
+        hcpcs_validation[column],
+        hcpcs_original[column],
+        rtol=1e-10
+    ), f"HCPCS validation failed: {column}"
+
+    print(f"PASS: HCPCS 99214 {column} validated.")
 
 # EXPORT RESULTS
 
