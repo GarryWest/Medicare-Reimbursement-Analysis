@@ -14,3 +14,8 @@
 
 # Exclude python cache files
 /.mypy_cache/*
+
+# Include small analysisdatasets
+!/data/processed/state_metrics_2024.csv
+!/data/processed/state_metrics_hcpcs_99214_2024.csv
+
